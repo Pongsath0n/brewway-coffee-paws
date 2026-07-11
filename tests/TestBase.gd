@@ -15,8 +15,8 @@ func get_test_name() -> String:
 	return _test_name
 
 
-func set_test_name(name: String) -> void:
-	_test_name = name
+func set_test_name(test_name_value: String) -> void:
+	_test_name = test_name_value
 
 
 func get_assertions() -> int:
@@ -161,6 +161,16 @@ func assert_dict_has_key(dict: Dictionary, key: Variant, message: String = "") -
 			msg += " — %s" % message
 		_failure_messages.append(msg)
 		print("  FAIL: %s" % msg)
+
+
+func before_each() -> void:
+	# Override for per-test setup prior to calling the test method.
+	pass
+
+
+func after_each() -> void:
+	# Override for per-test cleanup after the test method completes.
+	pass
 
 
 func setup() -> void:

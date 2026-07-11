@@ -52,5 +52,16 @@ const INTERACT_RANGE: float = 40.0
 
 const SCENE_BOOT: String = "res://scenes/boot/BootScene.tscn"
 const SCENE_MAIN_MENU: String = "res://scenes/menus/MainMenu.tscn"
+const SCENE_INTRO: String = "res://scenes/menus/IntroOverlay.tscn"
 const SCENE_PROTOTYPE: String = "res://scenes/world/PrototypeScene.tscn"
 const SCENE_PROTOTYPE_2: String = "res://scenes/world/PrototypeScene2.tscn"
+
+const SCENE_ID_BOOT: String = "boot"
+const SCENE_ID_MAIN_MENU: String = "main_menu"
+const SCENE_ID_INTRO: String = "intro"
+const SCENE_ID_CAFE_INTERIOR: String = "cafe_interior"
+const SCENE_ID_CAFE_EXTERIOR: String = "cafe_exterior"
+
+const DEFAULT_CAFE_INTERIOR_SPAWN: String = "default"
+const DEFAULT_UNLOCKED_MENU: PackedStringArray = ["americano"]
+const DEFAULT_QUEST_ID: String = "chapter1_the_light"

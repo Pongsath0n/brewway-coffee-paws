@@ -25,6 +25,7 @@ signal scene_changed(scene_path: String)
 signal game_mode_changed(mode: GameEnums.GameMode)
 signal game_paused
 signal game_resumed
+signal new_game_started(slot_id: String)
 
 # --- Time signals ---
 signal time_phase_changed(phase: GameEnums.TimePhase)

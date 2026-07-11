@@ -40,12 +40,13 @@ func _initialize() -> void:
 			print("  - %s" % ft)
 
 	print("")
+	var exit_code := 0
 	if _total_failures == 0:
 		print("ALL TESTS PASSED")
-		quit(0)
 	else:
 		print("TESTS FAILED")
-		quit(1)
+		exit_code = 1
+	quit(exit_code)
 
 
 func _run_tests_in_dir(dir_path: String) -> void:
@@ -101,10 +102,13 @@ func _run_test_script(script_path: String) -> void:
 	for method_name in test_methods:
 		var start_assertions: int = test_instance.get_assertions()
 		var start_failures: int = test_instance.get_failures()
-
+		_reset_runtime_state()
+		test_instance.before_each()
 		test_instance.setup()
 		test_instance.call(method_name)
 		test_instance.teardown()
+		test_instance.after_each()
+		_reset_runtime_state()
 
 		var method_assertions: int = test_instance.get_assertions() - start_assertions
 		var method_failures: int = test_instance.get_failures() - start_failures
@@ -121,3 +125,14 @@ func _run_test_script(script_path: String) -> void:
 
 	if test_failures > 0:
 		_failed_tests.append(class_name_str)
+
+
+func _reset_runtime_state() -> void:
+	if Engine.has_singleton("GameManager"):
+		var game_manager := Engine.get_singleton("GameManager")
+		if game_manager != null and game_manager.has_method("reset_session_to_menu"):
+			game_manager.reset_session_to_menu()
+	if Engine.has_singleton("SceneManager"):
+		var scene_manager := Engine.get_singleton("SceneManager")
+		if scene_manager != null and scene_manager.has_method("reset_runtime_state"):
+			scene_manager.reset_runtime_state()

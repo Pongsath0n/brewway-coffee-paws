@@ -42,7 +42,7 @@ Every identified gap between the current Phase 0 architecture and the Phase 1 mi
 | G024 | Scenes | PrototypeScene has no DeliveryCounter | DeliveryCounter with order validation | No delivery gameplay | HIGH | 1F | Create DeliveryCounter component |
 | G025 | Scenes | PrototypeScene has no CustomerSpawner | CustomerSpawner with spawn timing | No customer arrival gameplay | HIGH | 1D | Create CustomerSpawner component |
 | G026 | Scenes | PrototypeScene2 has no PetSpawner | PetSpawner with encounter pool | No pet encounter gameplay | HIGH | 1G | Create PetSpawner component |
-| G027 | Scenes | No IntroOverlay scene | IntroOverlay for narrative intro | No intro before gameplay | MEDIUM | 1B | Create IntroOverlay scene |
+| G027 | Scenes | IntroOverlay exists but layout/input unstable | IntroOverlay for narrative intro with stable input + layout | Historical layout/input issues | MEDIUM → CLOSED IN 1B | 1B | Completed 2026-07-12 — intro input contract, layout containment, and diagnostic coverage landed. Future phases may restyle visuals. |
 | G028 | Scenes | No DaySummary UI | DaySummary showing stats and advancing day | No end-of-day report | HIGH | 1I | Create DaySummary UI scene |
 | G029 | Scenes | No OrderPanel UI | OrderPanel showing customer order | No order display | MEDIUM | 1D | Create OrderPanel UI scene |
 | G030 | Scenes | No InteractionPrompt UI | InteractionPrompt showing prompt text | No interaction feedback | LOW | 1B | Create InteractionPrompt UI |

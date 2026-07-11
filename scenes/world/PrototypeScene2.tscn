@@ -9,6 +9,7 @@ size = Vector2(64, 32)
 
 [node name="PrototypeScene2" type="Node2D"]
 script = ExtResource("1_scene")
+scene_display_name = "Cafe Exterior"
 
 [node name="Background" type="ColorRect" parent="."]
 offset_right = 1280.0

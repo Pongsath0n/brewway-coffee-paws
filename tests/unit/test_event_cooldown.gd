@@ -4,6 +4,18 @@ extends TestBase
 ## Verifies that events on cooldown cannot trigger and that
 ## cooldowns expire after the specified number of days.
 
+
+func before_each() -> void:
+	GameManager.reset_session_to_menu()
+	if SceneManager.has_method("reset_runtime_state"):
+		SceneManager.reset_runtime_state()
+
+
+func after_each() -> void:
+	GameManager.reset_session_to_menu()
+	if SceneManager.has_method("reset_runtime_state"):
+		SceneManager.reset_runtime_state()
+
 func test_event_has_cooldown_value() -> void:
 	var event: EventData = DataManager.get_data("events", "flood")
 	assert_not_null(event, "Flood event should exist")

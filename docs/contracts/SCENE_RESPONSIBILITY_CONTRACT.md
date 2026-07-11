@@ -13,6 +13,7 @@ Defines the responsibility, inputs, outputs, owned state, and lifecycle for each
 | Player | `res://scenes/player/Player.tscn` | `scripts/entities/Player.gd` | Functional (embedded in PrototypeScene) |
 | Prototype Interior | `res://scenes/world/PrototypeScene.tscn` | `scenes/world/PrototypeScene.gd` | Functional |
 | Prototype Exterior | `res://scenes/world/PrototypeScene2.tscn` | (inherits PrototypeScene.gd) | Functional |
+| SceneManager (autoload) | `scripts/autoload/SceneManager.gd` | Autoload singleton | Functional (Phase 1B deferred-mode contract enforced) |
 
 ## Proposed Phase 1 Scene Structure
 
@@ -98,14 +99,14 @@ scenes/
 |-------|-------|
 | Purpose | Primary gameplay scene. Contains player, shop controls, coffee station, delivery counter, customers. |
 | Path | `res://scenes/world/CafeInterior.tscn` (renamed from PrototypeScene.tscn) |
-| Inputs | Player movement, interaction input, spawn point from SceneManager |
+| Inputs | Player movement, interaction input, spawn point from SceneManager (deferred transitions remain SceneManager-owned; scenes must not call `change_scene` directly outside SceneTransitionPoint helpers) |
 | Outputs | Order events, shop state events, day progression |
-| Required child nodes | Player, ShopController, CoffeeStation, DeliveryCounter, CustomerSpawner, InteractionPrompt (UI), SceneLabel |
+| Required child nodes | Player, ShopController, CoffeeStation, DeliveryCounter, CustomerSpawner, InteractionPrompt (UI), SceneLabel, SceneTransitionPoint nodes (must call SceneManager and mark viewport input handled) |
 | Owned state | shop_status (runtime, via ShopController), active customers (session), active orders (session) |
 | External dependencies | DataManager, GameManager, SceneManager, EventBus, TimeManager, QuestManager |
 | Signals emitted | Via EventBus: shop_opened, shop_closed, customer_spawned, order_created, order_completed, order_failed, drink_prepared |
 | Save responsibility | ShopController writes shop_status to GameManager.current_save on save. Session state (customers, orders) is NOT saved. |
-| Lifecycle | Load -> set game_mode(GAMEPLAY) -> position player at spawn point -> init ShopController from SaveData -> await gameplay -> transition or day end -> unload |
+| Lifecycle | Load -> set game_mode(GAMEPLAY) -> position player at spawn point -> init ShopController from SaveData -> await gameplay -> transition or day end -> unload. Scene transitions are requested through SceneTransitionPoint, which guards duplicate requests and defers to SceneManager’s TEST_EXECUTOR / REAL_RUNTIME / HEADLESS_RECORD modes. |
 
 ### Cafe Exterior
 
@@ -113,14 +114,14 @@ scenes/
 |-------|-------|
 | Purpose | Exterior exploration area. Pet encounters occur here. |
 | Path | `res://scenes/world/CafeExterior.tscn` (renamed from PrototypeScene2.tscn) |
-| Inputs | Player movement, interaction input, spawn point from SceneManager |
+| Inputs | Player movement, interaction input, spawn point from SceneManager (same deferred transition contract as interior) |
 | Outputs | Pet encounter events, pet trust changes |
-| Required child nodes | Player, PetSpawner, PetEncounterController, InteractionPrompt (UI), SceneLabel |
+| Required child nodes | Player, PetSpawner, PetEncounterController, InteractionPrompt (UI), SceneLabel, SceneTransitionPoint nodes |
 | Owned state | active pets (session), encounter state (session) |
 | External dependencies | DataManager, GameManager, SceneManager, EventBus, QuestManager |
 | Signals emitted | Via EventBus: pet_spawned, pet_discovered, pet_trust_changed |
 | Save responsibility | Pet discovery and trust are persisted via GameManager.current_save. Session state (active pet nodes) is NOT saved. |
-| Lifecycle | Load -> set game_mode(GAMEPLAY) -> position player at spawn point -> init PetSpawner -> await gameplay -> transition back to interior -> unload |
+| Lifecycle | Load -> set game_mode(GAMEPLAY) -> position player at spawn point -> init PetSpawner -> await gameplay -> transition back to interior via SceneTransitionPoint -> unload. Deferred transition requests follow the SceneManager ownership rules (one transition in flight, duplicate guard). |
 
 ### Player
 

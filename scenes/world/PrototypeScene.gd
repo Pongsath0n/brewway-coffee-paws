@@ -7,18 +7,27 @@ extends Node2D
 ## A second scene (PrototypeScene2) represents the Cafe Exterior
 ## to demonstrate scene transitions.
 
+@export var scene_display_name: String = "Cafe Interior"
+
 @onready var _scene_label: Label = get_node_or_null("SceneLabel")
 @onready var _interaction_label: Label = get_node_or_null("InteractionLabel")
+var _scene_display_name: String = "Cafe Interior"
+var _pending_spawn: String = ""
 
-var _scene_name: String = "Cafe Interior"
+
+func _enter_tree() -> void:
+	AppLogger.info(
+		"PrototypeScene",
+		"CAFE_INTERIOR_ENTER_TREE pending_spawn=%s" % SceneManager.get_pending_spawn_point()
+	)
 
 
 func _ready() -> void:
 	SceneManager.set_current_scene(scene_file_path)
 	GameManager.set_game_mode(GameEnums.GameMode.GAMEPLAY)
 
-	if _scene_label:
-		_scene_label.text = _scene_name
+	_scene_display_name = scene_display_name
+	_refresh_scene_label()
 
 	# Position player at spawn point
 	var player := get_node_or_null("Player")
@@ -26,18 +35,28 @@ func _ready() -> void:
 		var spawn_id: String = SceneManager.get_pending_spawn_point()
 		if spawn_id.is_empty():
 			spawn_id = "default"
+		_pending_spawn = spawn_id
 		_apply_spawn_point(player, spawn_id)
 
 	# Connect interaction signals
 	_connect_interactables()
 
-	AppLogger.info("PrototypeScene", "%s ready (spawn=%s)" % [_scene_name, SceneManager.get_pending_spawn_point()])
+	AppLogger.info(
+		"PrototypeScene",
+		"CAFE_INTERIOR_READY scene_name=%s spawn=%s" % [_scene_display_name, _pending_spawn]
+	)
 
 
-func set_scene_name(name: String) -> void:
-	_scene_name = name
+
+func set_scene_name(scene_label: String) -> void:
+	scene_display_name = scene_label
+	_scene_display_name = scene_label
+	_refresh_scene_label()
+
+
+func _refresh_scene_label() -> void:
 	if _scene_label:
-		_scene_label.text = _scene_name
+		_scene_label.text = _scene_display_name
 
 
 func _apply_spawn_point(player: Node, spawn_id: String) -> void:

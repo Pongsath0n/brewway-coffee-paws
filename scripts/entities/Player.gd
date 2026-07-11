@@ -16,6 +16,13 @@ func _ready() -> void:
 		if child is Area2D and child.has_method("get_overlapping_areas"):
 			child.area_entered.connect(_on_area_entered)
 			child.area_exited.connect(_on_area_exited)
+	AppLogger.info(
+		"Player",
+		"PLAYER_READY position=%s input_enabled=%s" % [
+			str(global_position),
+			str(is_physics_processing())
+		]
+	)
 
 
 func _physics_process(_delta: float) -> void:

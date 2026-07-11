@@ -9,6 +9,23 @@ extends Node2D
 
 func _ready() -> void:
 	AppLogger.info("BootScene", "Boot sequence started")
+	var current_scene_id := SceneManager.get_current_scene_id()
+	var last_requested_id := SceneManager.get_last_requested_scene_id()
+	AppLogger.info(
+		"BootScene",
+		"BOOT_ENTER_TREE scene_manager_current=%s scene_manager_requested=%s" % [
+			current_scene_id,
+			last_requested_id
+		]
+	)
+	SceneManager.set_current_scene(GameConstants.SCENE_BOOT)
+	AppLogger.info(
+		"BootScene",
+		"BOOT_SYNC scene_manager_current=%s scene_manager_requested=%s" % [
+			SceneManager.get_current_scene_id(),
+			SceneManager.get_last_requested_scene_id()
+		]
+	)
 	if _status_label:
 		_status_label.text = "Loading..."
 
@@ -30,4 +47,6 @@ func _ready() -> void:
 		_status_label.text = "Ready"
 
 	# Transition to main menu
-	SceneManager.change_scene(GameConstants.SCENE_MAIN_MENU)
+	var success := SceneManager.change_scene(GameConstants.SCENE_MAIN_MENU)
+	if not success:
+		AppLogger.error("BootScene", "Failed to load Main Menu scene")
