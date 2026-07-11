@@ -1,0 +1,12 @@
+{
+	"id": "calm",
+	"display_name_key": "trait.calm.name",
+	"description_key": "trait.calm.desc",
+	"category": "temperament",
+	"incompatible_traits": ["curious", "energetic"],
+	"effect": {
+		"type": "patience_bonus",
+		"magnitude": 0.20,
+		"target": "area"
+	}
+}

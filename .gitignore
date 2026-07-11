@@ -1,0 +1,48 @@
+# Godot editor cache and import data
+.godot/
+.godot_editor/
+
+# Godot editor settings
+editor_settings-*.tres
+
+# Build artifacts and exports
+build/
+*.exe
+*.pck
+*.zip
+export_presets.cfg
+
+# Environment and secrets
+.env
+.env.*
+*.pem
+*.key
+tokens/
+secrets/
+
+# Logs and debug dumps
+logs/
+*.log
+debug_dumps/
+*.dump
+
+# User save files (local testing only)
+saves/
+user://
+
+# OS files
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Temporary files
+*.tmp
+*.bak
+*.cache

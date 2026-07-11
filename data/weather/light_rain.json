@@ -1,0 +1,8 @@
+{
+	"id": "light_rain",
+	"display_name_key": "weather.light_rain.name",
+	"customer_modifier": 0.7,
+	"animal_modifier": 1.3,
+	"visual_effects": ["rain_particles", "puddles"],
+	"is_crisis_trigger": false
+}

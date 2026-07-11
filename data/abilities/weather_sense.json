@@ -1,0 +1,12 @@
+{
+	"id": "weather_sense",
+	"display_name_key": "ability.weather_sense.name",
+	"description_key": "ability.weather_sense.desc",
+	"category": "utility",
+	"min_bond_level": 2,
+	"effect": {
+		"type": "weather_forecast",
+		"magnitude": 1,
+		"target": "player"
+	}
+}

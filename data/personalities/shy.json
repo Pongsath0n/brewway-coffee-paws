@@ -1,0 +1,16 @@
+{
+	"id": "shy",
+	"display_name_key": "personality.shy.name",
+	"description_key": "personality.shy.desc",
+	"trait_affinities": {
+		"calm": 1.5,
+		"curious": 0.7,
+		"loyal": 1.0,
+		"energetic": 0.5
+	},
+	"behavior_modifiers": {
+		"approach_speed": 0.6,
+		"trust_gain_rate": 0.8,
+		"bond_threshold": 1.3
+	}
+}

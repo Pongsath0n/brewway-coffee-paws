@@ -1,0 +1,16 @@
+{
+	"id": "friendly",
+	"display_name_key": "personality.friendly.name",
+	"description_key": "personality.friendly.desc",
+	"trait_affinities": {
+		"loyal": 1.5,
+		"curious": 1.2,
+		"energetic": 1.0,
+		"calm": 0.8
+	},
+	"behavior_modifiers": {
+		"approach_speed": 1.3,
+		"trust_gain_rate": 1.2,
+		"bond_threshold": 0.9
+	}
+}

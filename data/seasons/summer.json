@@ -1,0 +1,12 @@
+{
+	"id": "summer",
+	"display_name_key": "season.summer.name",
+	"weather_weights": {
+		"clear": 50,
+		"cloudy": 25,
+		"light_rain": 15,
+		"heat_wave": 8,
+		"cold_morning": 2
+	},
+	"duration_days": 14
+}

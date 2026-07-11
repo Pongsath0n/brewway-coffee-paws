@@ -1,0 +1,8 @@
+{
+	"id": "clear",
+	"display_name_key": "weather.clear.name",
+	"customer_modifier": 1.0,
+	"animal_modifier": 1.0,
+	"visual_effects": [],
+	"is_crisis_trigger": false
+}

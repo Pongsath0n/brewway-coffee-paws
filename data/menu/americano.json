@@ -1,0 +1,10 @@
+{
+	"id": "americano",
+	"display_name_key": "menu.americano.name",
+	"description_key": "menu.americano.desc",
+	"base_price": 35,
+	"ingredients": ["espresso", "water"],
+	"difficulty": 1,
+	"category": "coffee",
+	"unlock_cafe_level": 1
+}

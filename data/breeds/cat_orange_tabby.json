@@ -1,0 +1,10 @@
+{
+	"id": "cat_orange_tabby",
+	"display_name_key": "breed.cat_orange_tabby.name",
+	"description_key": "breed.cat_orange_tabby.desc",
+	"animal_type": "cat",
+	"base_spawn_weight": 100,
+	"base_traits": ["curious"],
+	"visual_variants": ["classic", "mackerel", "spotted"],
+	"min_cafe_level": 1
+}

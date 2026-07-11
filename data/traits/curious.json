@@ -1,0 +1,12 @@
+{
+	"id": "curious",
+	"display_name_key": "trait.curious.name",
+	"description_key": "trait.curious.desc",
+	"category": "exploration",
+	"incompatible_traits": ["calm"],
+	"effect": {
+		"type": "encounter_rate_bonus",
+		"magnitude": 0.10,
+		"target": "self"
+	}
+}

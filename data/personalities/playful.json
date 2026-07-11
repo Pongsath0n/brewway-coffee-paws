@@ -1,0 +1,16 @@
+{
+	"id": "playful",
+	"display_name_key": "personality.playful.name",
+	"description_key": "personality.playful.desc",
+	"trait_affinities": {
+		"energetic": 1.8,
+		"curious": 1.4,
+		"loyal": 0.9,
+		"calm": 0.4
+	},
+	"behavior_modifiers": {
+		"approach_speed": 1.1,
+		"trust_gain_rate": 1.0,
+		"bond_threshold": 1.0
+	}
+}

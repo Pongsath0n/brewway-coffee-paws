@@ -1,0 +1,9 @@
+{
+	"id": "legendary",
+	"display_name_key": "tier.legendary.name",
+	"weight": 1,
+	"trait_capacity": 4,
+	"ability_capacity": 3,
+	"visual_variation_multiplier": 3.0,
+	"story_potential": 5
+}

@@ -1,0 +1,12 @@
+{
+	"id": "greet",
+	"display_name_key": "ability.greet.name",
+	"description_key": "ability.greet.desc",
+	"category": "social",
+	"min_bond_level": 1,
+	"effect": {
+		"type": "customer_mood_bonus",
+		"magnitude": 5,
+		"target": "area"
+	}
+}

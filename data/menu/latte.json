@@ -1,0 +1,10 @@
+{
+	"id": "latte",
+	"display_name_key": "menu.latte.name",
+	"description_key": "menu.latte.desc",
+	"base_price": 50,
+	"ingredients": ["espresso", "milk", "foam"],
+	"difficulty": 2,
+	"category": "coffee",
+	"unlock_cafe_level": 1
+}

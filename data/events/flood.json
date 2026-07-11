@@ -1,0 +1,46 @@
+{
+	"id": "flood",
+	"display_name_key": "event.flood.name",
+	"description_key": "event.flood.desc",
+	"event_type": "crisis",
+	"trigger_conditions": {
+		"weather": "heavy_rain",
+		"min_day": 3,
+		"min_cafe_level": 1
+	},
+	"cooldown": 14,
+	"possible_outcomes": [
+		{
+			"id": "repair_quickly",
+			"display_name_key": "event.flood.outcome.repair_quickly",
+			"cost": 200,
+			"reputation_change": 5,
+			"flags_set": ["flood_repaired"]
+		},
+		{
+			"id": "community_help",
+			"display_name_key": "event.flood.outcome.community_help",
+			"cost": 50,
+			"reputation_change": 15,
+			"flags_set": ["flood_repaired", "community_bonded"],
+			"requires_flag": "community_trust"
+		},
+		{
+			"id": "ignore",
+			"display_name_key": "event.flood.outcome.ignore",
+			"cost": 0,
+			"reputation_change": -10,
+			"flags_set": ["flood_ignored"]
+		}
+	],
+	"effects": [
+		{
+			"type": "cafe_closed",
+			"duration": 1
+		},
+		{
+			"type": "money_cost",
+			"variable": true
+		}
+	]
+}

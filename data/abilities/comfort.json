@@ -1,0 +1,12 @@
+{
+	"id": "comfort",
+	"display_name_key": "ability.comfort.name",
+	"description_key": "ability.comfort.desc",
+	"category": "social",
+	"min_bond_level": 3,
+	"effect": {
+		"type": "patience_restore",
+		"magnitude": 10,
+		"target": "customer"
+	}
+}

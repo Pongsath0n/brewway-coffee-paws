@@ -1,0 +1,27 @@
+{
+	"id": "cafe_interior",
+	"display_name_key": "location.cafe_interior.name",
+	"scene_path": "res://scenes/world/PrototypeScene.tscn",
+	"animal_spawn_weights": {
+		"cat_orange_tabby": 60,
+		"dog_thai_dog": 40
+	},
+	"npc_ids": ["npc_barista_mentor"],
+	"transition_points": [
+		{
+			"id": "to_exterior",
+			"target_location": "cafe_exterior",
+			"target_scene": "res://scenes/world/PrototypeScene2.tscn",
+			"target_spawn": "from_interior",
+			"position": {"x": 640, "y": 100}
+		}
+	],
+	"spawn_points": [
+		{"id": "default", "position": {"x": 320, "y": 360}},
+		{"id": "from_exterior", "position": {"x": 640, "y": 600}}
+	],
+	"interaction_points": [
+		{"id": "coffee_machine", "position": {"x": 200, "y": 200}, "label_key": "interact.coffee_machine"},
+		{"id": "counter", "position": {"x": 400, "y": 200}, "label_key": "interact.counter"}
+	]
+}

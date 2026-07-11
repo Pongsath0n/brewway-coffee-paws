@@ -1,0 +1,12 @@
+{
+	"id": "find_treasure",
+	"display_name_key": "ability.find_treasure.name",
+	"description_key": "ability.find_treasure.desc",
+	"category": "exploration",
+	"min_bond_level": 2,
+	"effect": {
+		"type": "item_find_chance",
+		"magnitude": 0.15,
+		"target": "self"
+	}
+}

@@ -1,0 +1,13 @@
+{
+	"id": "rainy",
+	"display_name_key": "season.rainy.name",
+	"weather_weights": {
+		"clear": 15,
+		"cloudy": 30,
+		"light_rain": 30,
+		"heavy_rain": 15,
+		"storm": 7,
+		"cold_morning": 3
+	},
+	"duration_days": 14
+}

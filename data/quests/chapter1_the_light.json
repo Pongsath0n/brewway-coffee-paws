@@ -1,0 +1,34 @@
+{
+	"id": "chapter1_the_light",
+	"display_name_key": "quest.chapter1_the_light.name",
+	"description_key": "quest.chapter1_the_light.desc",
+	"chapter": 1,
+	"prerequisites": [],
+	"objectives": [
+		{
+			"id": "enter_shop",
+			"display_name_key": "quest.chapter1_the_light.obj.enter_shop",
+			"type": "reach_location",
+			"target": "cafe_interior"
+		},
+		{
+			"id": "turn_on_lights",
+			"display_name_key": "quest.chapter1_the_light.obj.turn_on_lights",
+			"type": "interact",
+			"target": "light_switch"
+		},
+		{
+			"id": "first_customer",
+			"display_name_key": "quest.chapter1_the_light.obj.first_customer",
+			"type": "serve_customer",
+			"count": 1
+		}
+	],
+	"rewards": {
+		"money": 100,
+		"reputation": 10,
+		"flags_set": ["chapter1_complete"]
+	},
+	"flags_set": ["chapter1_complete", "cafe_opened"],
+	"flags_required": []
+}

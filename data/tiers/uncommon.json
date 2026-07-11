@@ -1,0 +1,9 @@
+{
+	"id": "uncommon",
+	"display_name_key": "tier.uncommon.name",
+	"weight": 27,
+	"trait_capacity": 2,
+	"ability_capacity": 1,
+	"visual_variation_multiplier": 1.2,
+	"story_potential": 2
+}

@@ -1,0 +1,10 @@
+{
+	"id": "dog_thai_dog",
+	"display_name_key": "breed.dog_thai_dog.name",
+	"description_key": "breed.dog_thai_dog.desc",
+	"animal_type": "dog",
+	"base_spawn_weight": 100,
+	"base_traits": ["loyal"],
+	"visual_variants": ["short_coat_tan", "short_coat_black", "short_coat_white"],
+	"min_cafe_level": 1
+}

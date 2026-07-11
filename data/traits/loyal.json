@@ -1,0 +1,12 @@
+{
+	"id": "loyal",
+	"display_name_key": "trait.loyal.name",
+	"description_key": "trait.loyal.desc",
+	"category": "social",
+	"incompatible_traits": [],
+	"effect": {
+		"type": "trust_gain_bonus",
+		"magnitude": 0.15,
+		"target": "self"
+	}
+}

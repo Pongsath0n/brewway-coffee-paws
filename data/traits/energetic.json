@@ -1,0 +1,12 @@
+{
+	"id": "energetic",
+	"display_name_key": "trait.energetic.name",
+	"description_key": "trait.energetic.desc",
+	"category": "temperament",
+	"incompatible_traits": ["calm"],
+	"effect": {
+		"type": "speed_bonus",
+		"magnitude": 0.15,
+		"target": "self"
+	}
+}

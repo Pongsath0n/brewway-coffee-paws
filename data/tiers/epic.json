@@ -1,0 +1,9 @@
+{
+	"id": "epic",
+	"display_name_key": "tier.epic.name",
+	"weight": 5,
+	"trait_capacity": 3,
+	"ability_capacity": 2,
+	"visual_variation_multiplier": 2.0,
+	"story_potential": 4
+}

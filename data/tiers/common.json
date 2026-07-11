@@ -1,0 +1,9 @@
+{
+	"id": "common",
+	"display_name_key": "tier.common.name",
+	"weight": 55,
+	"trait_capacity": 1,
+	"ability_capacity": 0,
+	"visual_variation_multiplier": 1.0,
+	"story_potential": 1
+}

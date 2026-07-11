@@ -1,0 +1,12 @@
+{
+	"id": "winter",
+	"display_name_key": "season.winter.name",
+	"weather_weights": {
+		"clear": 30,
+		"cloudy": 30,
+		"light_rain": 10,
+		"cold_morning": 25,
+		"storm": 5
+	},
+	"duration_days": 14
+}
